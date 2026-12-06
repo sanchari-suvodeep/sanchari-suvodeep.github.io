@@ -754,6 +754,15 @@ details .answer p:last-child{margin-bottom:0;}
     radial-gradient(60% 40% at 50% 100%, rgba(197,163,101,.20), transparent 70%),
     linear-gradient(180deg, var(--indigo-deep) 0%, var(--indigo) 45%, #343a63 100%);
 }
+/* a slim countdown band, with the booth close behind it */
+#countdown{padding:clamp(2rem,3.6vw,3rem) 0;}
+#countdown + .booth-section{padding-top:clamp(1.5rem,3vw,2.5rem);}
+/* right after the countdown: start from the countdown's indigo so the two flow into one night sky */
+#countdown + .booth-section{
+  background:
+    radial-gradient(60% 40% at 50% 100%, rgba(197,163,101,.20), transparent 70%),
+    linear-gradient(180deg, var(--indigo) 0%, var(--indigo-deep) 22%, var(--indigo) 55%, #343a63 100%);
+}
 .booth-section > .wrap{position:relative;z-index:2;}
 .booth-section .eyebrow{color:var(--gold);}
 .booth-section .rule{background:var(--gold);}
