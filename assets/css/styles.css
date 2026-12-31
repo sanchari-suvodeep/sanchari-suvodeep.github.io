@@ -1076,6 +1076,7 @@ details .answer p:last-child{margin-bottom:0;}
 .wp-tile:hover img{transform:scale(1.04);}
 .wp-tile:focus-visible{outline:2px solid var(--gold);outline-offset:4px;}
 .wp-more{display:flex;margin:1.4rem auto 0;}
+.wp-more[hidden]{display:none;}
 .wp-save{position:fixed;left:50%;bottom:4.2rem;transform:translateX(-50%);display:inline-flex;align-items:center;gap:.55rem;
   padding:.8rem 1.5rem;border-radius:999px;border:1px solid rgba(255,255,255,.25);background:var(--gold);color:var(--indigo);
   font:inherit;font-weight:600;letter-spacing:.04em;cursor:pointer;box-shadow:0 10px 30px rgba(0,0,0,.35);}
