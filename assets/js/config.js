@@ -28,7 +28,7 @@ window.WEDDING_CONFIG = {
   ------------------------------------------------------------------- */
   photoBooth: {
     opens: '2026-12-11',
-    closes: '2026-12-21',
+    closes: '2027-01-31',
     api: 'https://wedding-hq-api.sanchari-suvodeep.workers.dev'
   },
 

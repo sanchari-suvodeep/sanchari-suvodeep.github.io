@@ -23,7 +23,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,400;1,600&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/styles.css?v=31">
+<link rel="stylesheet" href="assets/css/styles.css?v=32">
 <script>document.documentElement.classList.add("js")</script>
 </head>
 <body>
@@ -50,12 +50,12 @@
   <nav>
     <ul class="nav-links" id="navLinks">
       <li><a href="#story">Welcome</a></li>
+      <li><a href="#gallery">Gallery</a></li>
       <li><a href="#lodge">The Lodge</a></li>
       <li><a href="#schedule">Itinerary</a></li>
       <li><a href="#travel">Travel</a></li>
-      <li><a href="#gallery">Gallery</a></li>
       <li><a href="#faq">FAQ</a></li>
-      <li><a class="nav-cta" href="#requests">Requests 🎶</a></li>
+      <li><a class="nav-cta" href="#photos">Share photos 📸</a></li>
     </ul>
   </nav>
   <button class="nav-toggle" id="navToggle" aria-label="Menu" aria-expanded="false" aria-controls="navLinks">
@@ -84,7 +84,7 @@
   </div>
 
   <div class="hero-inner">
-    <p class="hero-kicker">Please join us to celebrate</p>
+    <p class="hero-kicker">Thank you for celebrating with us</p>
     <h1 class="hero-names">Sanchari <span class="hero-amp">&amp;</span> Suvodeep</h1>
     <div class="hero-rule"></div>
 
@@ -112,21 +112,24 @@
       </div>
       <div class="fade-in d1">
         <p class="eyebrow">A Note from Us</p>
-        <h2 class="section-title">A Weekend in the Mountains</h2>
+        <h2 class="section-title">Thank You</h2>
         <div class="rule left"></div>
         <div class="note">
         <p>
-          We are so excited to invite our closest friends and family to a weekend-long
-          celebration in the heart of the Great Smoky Mountains. Instead of a single evening,
-          we wanted real time with all of you &mdash; sharing meals, exploring the park, and
-          relaxing together at the lodge.
+          Thank you for joining us in the Smoky Mountains. Some of you crossed the country
+          and some crossed the world, and having all of you there for those four days meant
+          more than we can say.
         </p>
-        <p>So we found a lodge big enough for everyone and planned four unhurried days:
-          long breakfasts, games by the fire, a day out in the Smokies, and one very special
-          Saturday. Come as you are, stay up late, and make yourself at home.</p>
-        <p>We know some of you are travelling a long way, and some are bringing little ones
-          along. Thank you for making the journey. Having you there with us means more than
-          we can say.</p>
+        <p>Thank you for every blessing at the Ashirbad, for being there with us at the wedding
+          ceremony that evening, and for all the chatting, singing and fun that went on late
+          into the night.</p>
+        <p>And to everyone who rolled up their sleeves: those who spent hours in the kitchen,
+          drove back and forth on every errand, decorated, carried, fixed and planned alongside
+          us. None of this would have been possible without you. You didn&rsquo;t just help with
+          our wedding, you made it what it was, and we are so grateful to each and every one
+          of you.</p>
+        <p>We loved every minute of your company. Below you can relive the weekend in photos,
+          save your favourites, and send us any we haven&rsquo;t seen yet.</p>
         <p class="signoff">With love,<br>Sanchari &amp; Suvodeep</p>
         </div>
       </div>
@@ -137,7 +140,7 @@
 <!-- =========================== countdown ============================ -->
 <section id="countdown" class="bg-indigo">
   <div class="wrap center">
-    <p class="eyebrow fade-in">Counting down to the ceremony</p>
+    <p class="eyebrow fade-in" id="cdLabel">Counting down to the ceremony</p>
     <div class="countdown fade-in d1" id="cd" role="timer" aria-live="off">
       <div class="cd-cell"><span class="cd-num" data-cd="days">&mdash;</span><span class="cd-label">Days</span></div>
       <div class="cd-cell"><span class="cd-num" data-cd="hours">&mdash;</span><span class="cd-label">Hours</span></div>
@@ -147,117 +150,82 @@
   </div>
 </section>
 
-<!-- ============================ requests ============================ -->
-<section id="requests" class="bg-indigo booth-section">
-  <div class="booth-stars" aria-hidden="true"></div>
-  <span id="rsvp" class="anchor" aria-hidden="true"></span>
+<!-- ============================ photo booth ============================ -->
+<section id="photos" class="bg-cream booth-photos" data-state="soon">
   <div class="wrap">
     <div class="center">
-      <p class="eyebrow fade-in">Your turn</p>
-      <h2 class="section-title fade-in d1">The Request Booth</h2>
+      <p class="eyebrow fade-in">Share the love</p>
+      <h2 class="section-title fade-in d1">Share Your Photos</h2>
       <div class="rule fade-in d1"></div>
-      <p class="lede narrow fade-in d2">
-        Pick a tile and make your mark: a song for the dance floor, an idea for the weekend,
-        or a few words for the two of us. We read every single one.
-      </p>
-
+      <p class="lede narrow fade-in d2">Got photos from the weekend? Send them our way. Every one lands in our wedding album, and our favourites end up in the gallery below.</p>
     </div>
 
-    <div class="booth fade-in d2">
-      <div class="tiles" role="tablist" aria-label="What would you like to send?">
-        <button class="tile t-song" type="button" role="tab" data-kind="song" aria-selected="true">
-          <span class="badge"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg></span><b>Song request</b><small>Get us all dancing</small>
-        </button>
-        <button class="tile t-idea" type="button" role="tab" data-kind="suggestion" aria-selected="false">
-          <span class="badge"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6M10 21.5h4"/><path d="M12 2.5a6.5 6.5 0 0 0-3.8 11.8c.5.4.8 1 .8 1.7V18h6v-2c0-.7.3-1.3.8-1.7A6.5 6.5 0 0 0 12 2.5z"/></svg></span><b>Suggestion</b><small>Games, food, adventures</small>
-        </button>
-        <button class="tile t-wish" type="button" role="tab" data-kind="wish" aria-selected="false">
-          <span class="badge"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.4 5.1a5.2 5.2 0 0 0-7.4 0L12 6.1l-1-1a5.2 5.2 0 0 0-7.4 7.4l1 1L12 21l7.4-7.5 1-1a5.2 5.2 0 0 0 0-7.4z"/></svg></span><b>Wish for us</b><small>Advice &amp; blessings</small>
-        </button>
+    <div class="pb-card fade-in d2">
+      <!-- before December 11 -->
+      <div class="pb-state" data-show="soon">
+        <div class="pb-polaroids" aria-hidden="true"><i></i><i></i><i></i></div>
+        <h3>Opens Friday, December 11</h3>
+        <p>When you arrive at the lodge, look for the photo-booth QR codes. Scan one and share your photos straight from your phone.</p>
       </div>
-
-      <div class="booth-card">
-        <form id="boothForm" novalidate>
-          <div class="booth-head">
-            <h3 id="boothPrompt">What gets you on the dance floor?</h3>
-            <p id="boothHint">Tell us the song. We&rsquo;ll make sure the DJ (us) plays it.</p>
-          </div>
-          <div class="field">
-            <label for="bName">Your name</label>
-            <input id="bName" name="name" type="text" autocomplete="name" required placeholder="So we know who to thank">
-          </div>
-
-          <div class="panel" data-panel="song">
-            <div class="row">
-              <div class="field">
-                <label for="bSong">The song</label>
-                <input id="bSong" name="song" type="text" placeholder="Artist &mdash; Title">
-              </div>
-              <div class="field">
-                <label for="bFor">Dedicate it to <span class="opt">(optional)</span></label>
-                <input id="bFor" name="dedication" type="text" placeholder="The bride, your partner, the aunties&hellip;">
-              </div>
-            </div>
-          </div>
-
-          <div class="panel" data-panel="suggestion" hidden>
-            <div class="field">
-              <label for="bIdea">Your idea</label>
-              <textarea id="bIdea" name="idea" placeholder="A hike we should take, a game for the fireside, a dish we have to try&hellip;"></textarea>
-            </div>
-          </div>
-
-          <div class="panel" data-panel="wish" hidden>
-            <div class="field">
-              <label for="bWish">Your wish for us</label>
-              <textarea id="bWish" name="wish" placeholder="Blessings, marriage advice, or a bold prediction for the first dance&hellip;"></textarea>
-            </div>
-          </div>
-
-          <div class="crate" id="crate">
-            <div class="crate-bar">
-              <p class="crate-line" id="crateLine">Need inspiration?</p>
-              <div class="crate-tools">
-                <div class="crate-filter" role="group" aria-label="Kinds of ideas"></div>
-                <button type="button" class="crate-shuffle" id="crateShuffle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 3h5v5M4 20 21 3M21 16v5h-5M15 15l6 6M4 4l5 5"/></svg>Shuffle</button>
-              </div>
-            </div>
-            <div class="crate-view">
-              <button type="button" class="crate-nav prev" aria-label="Scroll back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></button>
-              <div class="crate-row" id="crateRow"></div>
-              <button type="button" class="crate-nav next" aria-label="Scroll on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg></button>
-            </div>
-          </div>
-
-          <!-- spam trap: real guests never see or fill this -->
-          <div class="hp" aria-hidden="true">
-            <label for="bSite">Leave this empty</label>
-            <input id="bSite" name="website" type="text" tabindex="-1" autocomplete="off">
-          </div>
-
-          <button class="btn btn-block send" type="submit" id="boothSend"><span class="send-ico" aria-hidden="true"></span><span class="send-text">Drop the needle</span></button>
-          <div class="form-msg" id="boothMsg" role="status" hidden></div>
-        </form>
-
-        <template id="boothIcons"><i data-k="song"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg></i><i data-k="idea"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6M10 21.5h4"/><path d="M12 2.5a6.5 6.5 0 0 0-3.8 11.8c.5.4.8 1 .8 1.7V18h6v-2c0-.7.3-1.3.8-1.7A6.5 6.5 0 0 0 12 2.5z"/></svg></i><i data-k="wish"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.4 5.1a5.2 5.2 0 0 0-7.4 0L12 6.1l-1-1a5.2 5.2 0 0 0-7.4 7.4l1 1L12 21l7.4-7.5 1-1a5.2 5.2 0 0 0 0-7.4z"/></svg></i></template>
-        <div class="booth-done" id="boothDone" hidden>
-          <div class="done-ico" aria-hidden="true"></div>
-          <h3 id="doneTitle">Needle&rsquo;s down!</h3>
-          <p class="lede" id="doneText">Your song is in the queue. See you on the dance floor.</p>
-          <p class="done-tally" id="doneTally" hidden></p>
-          <div class="done-actions">
-            <button class="btn" type="button" id="boothAgain">Send another</button>
-            <button class="btn btn-line" type="button" id="boothOther">Pick another tile</button>
-          </div>
+      <!-- open, but the page wasn't opened from the photo link -->
+      <div class="pb-state" data-show="scan" hidden>
+        <div class="pb-polaroids" aria-hidden="true"><i></i><i></i><i></i></div>
+        <h3>Open your photo link</h3>
+        <p>Use the link in our thank-you message to send your photos. Can&rsquo;t find it? Email them to us at <a class="js-email" href="#">our address</a>.</p>
+      </div>
+      <!-- after the close date -->
+      <div class="pb-state" data-show="closed" hidden>
+        <div class="pb-polaroids" aria-hidden="true"><i></i><i></i><i></i></div>
+        <h3>The photo booth is closed</h3>
+        <p>Thank you for every photo! Missed it? Email them to us at <a class="js-email" href="#">our address</a>.</p>
+      </div>
+      <!-- open: share photos -->
+      <form class="pb-state pb-form" data-show="open" id="pbForm" hidden novalidate>
+        <div class="pb-fields">
+          <div class="field"><label for="pbName">Your name</label><input id="pbName" name="name" type="text" autocomplete="name" placeholder="So we know who took it"></div>
+          <div class="field"><label for="pbMsg">A note <span class="opt">(optional)</span></label><input id="pbMsg" name="message" type="text" maxlength="200" placeholder="&ldquo;Aunties on the dance floor!&rdquo;"></div>
         </div>
-      </div>
-      <p class="closed-note">RSVPs are closed &mdash; thank you! Missed it? Email us at
-        <a id="closedEmail" href="#">our address</a>.</p>
+        <div class="pb-buttons">
+          <label class="btn pb-btn"><input type="file" accept="image/*" capture="environment" id="pbCamera" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>Take a photo</label>
+          <label class="btn btn-line pb-btn"><input type="file" accept="image/*" multiple id="pbPick" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-9 9"/></svg>Choose photos</label>
+        </div>
+        <ul class="pb-queue" id="pbQueue" aria-live="polite"></ul>
+        <p class="pb-need" id="pbNeedName" hidden>Add your name first, so we know who took it.</p>
+        <button type="button" class="btn btn-block pb-send" id="pbSend" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg><span>Send photos</span></button>
+        <p class="pb-thanks" id="pbThanks" hidden></p>
+      </form>
     </div>
   </div>
-  <div class="booth-ridges" aria-hidden="true">
-    <svg viewBox="0 150 1440 350" preserveAspectRatio="none"><use href="#r2" fill="#ffffff" fill-opacity=".08"/></svg>
-    <svg viewBox="0 150 1440 350" preserveAspectRatio="none"><use href="#r1" fill="#f2f4fa"/></svg>
+</section>
+
+<!-- ============================ gallery ============================= -->
+<!-- Wedding photos come from the "Wedding pics" folder in the wedding's Google Drive (one tab per
+     sub-folder), through the Wedding HQ service. "Before the wedding" is assets/js/gallery.js. -->
+<section id="gallery" class="bg-champagne">
+  <div class="wrap">
+    <div class="center">
+      <p class="eyebrow fade-in">Moments</p>
+      <h2 class="section-title fade-in d1">Gallery</h2>
+      <div class="rule fade-in d1"></div>
+      <p class="lede narrow fade-in d2" id="wpLede" hidden>Our favourite moments from the weekend, thanks to all of you. Tap a photo to see it big and save it to your phone.</p>
+    </div>
+    <div class="wp-tabs fade-in d2" id="wpTabs" role="tablist" aria-label="Photo albums" hidden></div>
+    <div class="wp-bar" id="wpBar" hidden>
+      <p class="wp-count" id="wpCount"></p>
+      <button type="button" class="btn btn-line wp-all" id="wpAll"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg><span>Save all</span></button>
+    </div>
+    <p class="wp-note" id="wpNote" hidden></p>
+    <div class="wp-grid fade-in d2" id="wpGrid" role="tabpanel"><noscript><p class="center">Turn on JavaScript to see our photos.</p></noscript></div>
+    <button type="button" class="btn btn-line wp-more" id="wpMore" hidden>Show more</button>
+
+    <dialog class="lightbox wp-box" aria-label="Photo viewer">
+      <img class="lightbox-img" alt="">
+      <button class="lb-btn lb-close" type="button" aria-label="Close">&times;</button>
+      <button class="lb-btn lb-prev" type="button" aria-label="Previous photo">&lsaquo;</button>
+      <button class="lb-btn lb-next" type="button" aria-label="Next photo">&rsaquo;</button>
+      <button class="wp-save" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg><span>Save photo</span></button>
+      <p class="lb-count" aria-live="polite"></p>
+    </dialog>
   </div>
 </section>
 
@@ -563,78 +531,6 @@
   </div>
 </section>
 
-<!-- ============================ gallery ============================= -->
-<section id="gallery" class="bg-champagne">
-  <div class="wrap">
-    <div class="center">
-      <p class="eyebrow fade-in">Moments</p>
-      <h2 class="section-title fade-in d1">Gallery</h2>
-      <div class="rule fade-in d1"></div>
-    </div>
-
-    <!-- Built from assets/js/gallery.js. Add photos with tools/add-photos.py. -->
-    <div class="masonry fade-in" id="galleryGrid">
-      <noscript><p class="center">Turn on JavaScript to see our photos.</p></noscript>
-    </div>
-
-    <dialog class="lightbox" aria-label="Photo viewer">
-      <img class="lightbox-img" alt="">
-      <button class="lb-btn lb-close" type="button" aria-label="Close">&times;</button>
-      <button class="lb-btn lb-prev" type="button" aria-label="Previous photo">&lsaquo;</button>
-      <button class="lb-btn lb-next" type="button" aria-label="Next photo">&rsaquo;</button>
-      <p class="lb-count" aria-live="polite"></p>
-    </dialog>
-  </div>
-</section>
-
-<!-- ============================ photo booth ============================ -->
-<section id="photos" class="bg-cream booth-photos" data-state="soon">
-  <div class="wrap">
-    <div class="center">
-      <p class="eyebrow fade-in">Share the love</p>
-      <h2 class="section-title fade-in d1">The Photo Booth</h2>
-      <div class="rule fade-in d1"></div>
-      <p class="lede narrow fade-in d2">Snap it, send it. Every photo lands in our wedding album, and the best ones end up on the big screen and in a printed keepsake.</p>
-    </div>
-
-    <div class="pb-card fade-in d2">
-      <!-- before December 11 -->
-      <div class="pb-state" data-show="soon">
-        <div class="pb-polaroids" aria-hidden="true"><i></i><i></i><i></i></div>
-        <h3>Opens Friday, December 11</h3>
-        <p>When you arrive at the lodge, look for the photo-booth QR codes. Scan one and share your photos straight from your phone.</p>
-      </div>
-      <!-- open, but the page wasn't opened from a QR code -->
-      <div class="pb-state" data-show="scan" hidden>
-        <div class="pb-qr-hint" aria-hidden="true"></div>
-        <h3>Scan a photo-booth QR code</h3>
-        <p>They're around the lodge: on the tables, by the fire pit and at the bar. Scan one with your phone's camera to start sharing.</p>
-      </div>
-      <!-- after the close date -->
-      <div class="pb-state" data-show="closed" hidden>
-        <div class="pb-polaroids" aria-hidden="true"><i></i><i></i><i></i></div>
-        <h3>The photo booth is closed</h3>
-        <p>Thank you for every photo! Missed it? Email them to us at <a class="js-email" href="#">our address</a>.</p>
-      </div>
-      <!-- open: share photos -->
-      <form class="pb-state pb-form" data-show="open" id="pbForm" hidden novalidate>
-        <div class="pb-fields">
-          <div class="field"><label for="pbName">Your name</label><input id="pbName" name="name" type="text" autocomplete="name" placeholder="So we know who took it"></div>
-          <div class="field"><label for="pbMsg">A note <span class="opt">(optional)</span></label><input id="pbMsg" name="message" type="text" maxlength="200" placeholder="&ldquo;Aunties on the dance floor!&rdquo;"></div>
-        </div>
-        <div class="pb-buttons">
-          <label class="btn pb-btn"><input type="file" accept="image/*" capture="environment" id="pbCamera" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>Take a photo</label>
-          <label class="btn btn-line pb-btn"><input type="file" accept="image/*" multiple id="pbPick" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-9 9"/></svg>Choose photos</label>
-        </div>
-        <ul class="pb-queue" id="pbQueue" aria-live="polite"></ul>
-        <p class="pb-need" id="pbNeedName" hidden>Add your name first, so we know who took it.</p>
-        <button type="button" class="btn btn-block pb-send" id="pbSend" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg><span>Send photos</span></button>
-        <p class="pb-thanks" id="pbThanks" hidden></p>
-      </form>
-    </div>
-  </div>
-</section>
-
 <!-- ============================== faq =============================== -->
 <section id="faq" class="bg-champagne">
   <div class="wrap">
@@ -706,9 +602,9 @@
   </svg>
 </button>
 
-<script src="assets/js/config.js?v=8"></script>
+<script src="assets/js/config.js?v=9"></script>
 <script src="assets/js/gallery.js"></script>
 <script src="assets/js/weather.js"></script>
-<script src="assets/js/main.js?v=34"></script>
+<script src="assets/js/main.js?v=35"></script>
 </body>
 </html>

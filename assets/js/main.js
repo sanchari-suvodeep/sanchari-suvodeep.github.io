@@ -191,7 +191,7 @@
     var root = $('#cd');
     if (!root) return;
     var target = new Date(CFG.weddingDate || '2026-12-11T16:00:00').getTime();
-    if (isNaN(target)) return;
+    if (isNaN(target) || Date.now() >= target) return;   /* after the day, married() below counts up */
 
     var cells = {
       days:  root.querySelector('[data-cd="days"]'),
@@ -1321,6 +1321,226 @@
     ['#pbCamera', '#pbPick'].forEach(function (sel) {
       $(sel).addEventListener('change', function (e) { add(e.target.files); e.target.value = ''; });
     });
+  })();
+
+  /* ------------------------------------------------- the gallery
+     Wedding photos from the "Wedding pics" Drive folder (through the Wedding
+     HQ service), one tab per sub-folder, plus "Before the wedding" from
+     assets/js/gallery.js. A leading number in a folder name ("1 Ceremony")
+     only sets the tab order. Saving: on iPhone and iPad the share sheet's
+     "Save Image" puts photos in the Photos app (a plain download would land
+     in Files); elsewhere it is a normal download. */
+  (function gallery() {
+    var sec = $('#gallery'), api = (CFG.photoBooth && CFG.photoBooth.api || '').replace(/\/$/, '');
+    if (!sec) return;
+    var grid = $('#wpGrid'), more = $('#wpMore'), allBtn = $('#wpAll'), note = $('#wpNote'), tabsEl = $('#wpTabs');
+    var box = $('.wp-box', sec), view = $('.lightbox-img', box), count = $('.lb-count', box), save = $('.wp-save', box);
+    var tabs = [], tab = null, photos = [], shown = 0, at = 0, opener = null, PAGE = 36;
+    var ios = /iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+    var webp = (function () { try { return document.createElement('canvas').toDataURL('image/webp').indexOf('image/webp') === 5; } catch (e) { return false; } })();
+    var files = {};   /* photo key -> promise of a File (the original) */
+
+    function drivePhoto(p) {
+      var u = api + '/pics/image?id=' + encodeURIComponent(p.id);
+      return { key: p.id, name: p.name || 'wedding-photo.jpg', w: p.w, h: p.h, album: p.album || '', alt: 'Wedding photo',
+        thumb: u + '&s=640', big: u + '&s=2000', full: u };
+    }
+    function ourPhoto(p) {
+      var pic = p.src + (p.webp && webp ? '.webp' : '.jpg');
+      return { key: p.src, name: p.src.split('/').pop() + '.jpg', w: p.w, h: p.h, alt: p.alt || 'Sanchari and Suvodeep',
+        thumb: pic, big: pic, full: p.src + '.jpg' };
+    }
+
+    function fileFor(p) {
+      if (!files[p.key]) {
+        var pr = files[p.key] = fetch(p.full).then(function (r) {
+          if (!r.ok) throw new Error('fetch');
+          return r.blob();
+        }).then(function (b) { return new File([b], p.name, { type: b.type || 'image/jpeg' }); });
+        pr.then(function (f) { pr.file = f; }, function () { delete files[p.key]; });
+      }
+      return files[p.key];
+    }
+    var canShare = function (list) { try { return ios && navigator.canShare && navigator.canShare({ files: list }); } catch (e) { return false; } };
+    function download(f) {
+      var a = document.createElement('a'); a.href = URL.createObjectURL(f); a.download = f.name;
+      document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(function () { URL.revokeObjectURL(a.href); }, 60000);
+    }
+    /* hands the photos to the phone. Must run straight from a tap: the share
+       sheet refuses if the photos were still downloading, so then the button
+       asks for one more tap. Resolves true once they were handed over. */
+    function give(list, btn, label) {
+      if (canShare(list)) {
+        return navigator.share({ files: list }).then(function () { return true; }, function (e) {
+          if (e && e.name === 'AbortError') return false;          /* they closed the sheet */
+          if (e && e.name === 'NotAllowedError') { setLabel(btn, label || 'Tap again to save'); return false; }
+          list.forEach(download); return true;
+        });
+      }
+      list.forEach(function (f, i) { setTimeout(function () { download(f); }, i * 400); });
+      return Promise.resolve(true);
+    }
+    function setLabel(btn, t) { var s = btn.querySelector('span'); if (s) s.textContent = t; }
+
+    /* tabs */
+    function drawTabs() {
+      tabsEl.hidden = tabs.length < 2;
+      tabsEl.innerHTML = '';
+      tabs.forEach(function (t) {
+        var b = document.createElement('button');
+        b.type = 'button'; b.className = 'wp-tab'; b.setAttribute('role', 'tab');
+        b.setAttribute('aria-selected', String(t === tab));
+        b.innerHTML = '<span></span><small>' + t.photos.length + '</small>';
+        b.firstChild.textContent = t.name;
+        b.addEventListener('click', function () { if (t !== tab) { pick(t); b.scrollIntoView({ block: 'nearest', inline: 'center', behavior: reduced ? 'auto' : 'smooth' }); } });
+        tabsEl.appendChild(b);
+      });
+    }
+    function pick(t) {
+      tab = t; photos = t.photos; shown = 0; next = 0; batch = null; note.hidden = true;
+      $$('.wp-tab', tabsEl).forEach(function (b, i) { b.setAttribute('aria-selected', String(tabs[i] === t)); });
+      grid.innerHTML = '';
+      $('#wpCount').textContent = photos.length === 1 ? '1 photo' : photos.length + ' photos';
+      setLabel(allBtn, allLabel());
+      showMore();
+    }
+
+    /* the grid */
+    function tile(p, i) {
+      var b = document.createElement('button');
+      b.type = 'button'; b.className = 'wp-tile'; b.dataset.i = i;
+      b.setAttribute('aria-label', 'Open photo ' + (i + 1));
+      if (p.w && p.h) b.style.aspectRatio = Math.max(0.6, Math.min(1.8, p.w / p.h)).toFixed(3);
+      var im = document.createElement('img');
+      im.loading = 'lazy'; im.decoding = 'async'; im.alt = p.alt; im.src = p.thumb;
+      im.addEventListener('load', function () { b.classList.add('is-in'); });
+      b.appendChild(im); return b;
+    }
+    function showMore() {
+      var end = Math.min(photos.length, shown + PAGE);
+      for (; shown < end; shown++) grid.appendChild(tile(photos[shown], shown));
+      more.hidden = shown >= photos.length;
+    }
+    grid.addEventListener('click', function (e) {
+      var b = e.target.closest('.wp-tile'); if (!b) return;
+      opener = b; go(+b.dataset.i);
+      if (typeof box.showModal === 'function') box.showModal(); else box.setAttribute('open', '');
+    });
+    more.addEventListener('click', showMore);
+
+    /* the viewer: the original starts downloading as soon as it opens, so Save is instant */
+    function go(i) {
+      at = (i + photos.length) % photos.length;
+      var p = photos[at];
+      view.src = p.big; view.alt = p.alt;
+      view.style.animation = 'none'; void view.offsetWidth; view.style.animation = '';
+      count.textContent = (at + 1) + ' / ' + photos.length;
+      setLabel(save, 'Save photo'); save.disabled = false;
+      fileFor(p);
+      if (photos[at + 1]) new Image().src = photos[at + 1].big;
+    }
+    save.addEventListener('click', function () {
+      var p = photos[at], pr = fileFor(p);
+      if (pr.file) { give([pr.file], save).then(function (ok) { if (ok) setLabel(save, 'Saved ✓'); }); return; }
+      setLabel(save, 'Getting the photo…'); save.disabled = true;
+      pr.then(function (f) {
+        save.disabled = false;
+        return give([f], save).then(function (ok) { if (ok) setLabel(save, 'Saved ✓'); });
+      }, function () { save.disabled = false; setLabel(save, 'Could not get it. Try again'); });
+    });
+    $('.lb-prev', box).addEventListener('click', function () { go(at - 1); });
+    $('.lb-next', box).addEventListener('click', function () { go(at + 1); });
+    $('.lb-close', box).addEventListener('click', function () { box.close(); });
+    box.addEventListener('click', function (e) { if (e.target === box) box.close(); });
+    box.addEventListener('keydown', function (e) {
+      if (e.key === 'ArrowLeft') go(at - 1);
+      if (e.key === 'ArrowRight') go(at + 1);
+    });
+    var sx = null;   /* swipe left / right on phones */
+    box.addEventListener('touchstart', function (e) { sx = e.touches[0].clientX; }, { passive: true });
+    box.addEventListener('touchend', function (e) {
+      if (sx === null) return; var dx = e.changedTouches[0].clientX - sx; sx = null;
+      if (Math.abs(dx) > 50) go(at + (dx < 0 ? 1 : -1));
+    });
+    box.addEventListener('close', function () { if (opener && document.contains(opener)) opener.focus(); });
+
+    /* save all (the open tab): in batches, as a phone's share sheet copes with
+       about 20 at a time. Each batch downloads first, then the button asks for
+       the tap that saves it. */
+    var BATCH = ios ? 20 : 1000, next = 0, batch = null, busy = false;
+    function allLabel() {
+      if (next >= photos.length) return 'All saved ✓';
+      var end = Math.min(photos.length, next + BATCH);
+      if (batch) return photos.length <= BATCH ? 'Save ' + batch.length + ' photos' : 'Save photos ' + (next + 1) + '–' + end;
+      return next ? 'Get the next ' + (end - next) : photos.length <= BATCH ? 'Save all ' + photos.length : 'Save all (' + BATCH + ' at a time)';
+    }
+    allBtn.addEventListener('click', function () {
+      if (busy || next >= photos.length) return;
+      var mine = tab;
+      if (batch) {
+        var list = batch;
+        give(list, allBtn, allLabel()).then(function (ok) {
+          if (!ok || tab !== mine) return;
+          batch = null; next += list.length; setLabel(allBtn, allLabel());
+          note.hidden = !ios || next >= photos.length;
+          note.textContent = 'Saved ' + next + ' of ' + photos.length + '. Tap the button again for the next ones.';
+        });
+        return;
+      }
+      busy = true; allBtn.disabled = true;
+      var slice = photos.slice(next, next + BATCH), done = 0;
+      setLabel(allBtn, 'Getting photos… 0 / ' + slice.length);
+      Promise.all(slice.map(function (p) {
+        return fileFor(p).then(function (f) { if (tab === mine) setLabel(allBtn, 'Getting photos… ' + (++done) + ' / ' + slice.length); return f; }, function () { return null; });
+      })).then(function (list) {
+        busy = false; allBtn.disabled = false;
+        if (tab !== mine) return;
+        batch = list.filter(Boolean);
+        if (!batch.length) { batch = null; setLabel(allBtn, 'Could not get them. Try again'); return; }
+        if (!canShare(batch)) { allBtn.click(); return; }   /* a plain download needs no second tap */
+        setLabel(allBtn, allLabel());
+        note.hidden = false; note.textContent = 'Ready! Tap the button, then choose “Save ' + (batch.length === 1 ? 'Image' : batch.length + ' Images') + '”.';
+      });
+    });
+
+    function start(j) {
+      var wed = ((j && j.photos) || []).map(drivePhoto), ours = GALLERY.map(ourPhoto);
+      if (wed.length) {
+        tabs.push({ name: 'All', photos: wed });
+        ((j && j.albums) || []).forEach(function (a) {
+          var list = wed.filter(function (p) { return p.album === a.id; });
+          if (list.length) tabs.push({ name: String(a.name).replace(/^\d+[\s._-]+/, '') || a.name, photos: list });
+        });
+        $('#wpLede').hidden = false;
+      }
+      if (ours.length) tabs.push({ name: wed.length ? 'Before the wedding' : 'Us', photos: ours });
+      if (!tabs.length) { grid.innerHTML = '<p class="center">Photos coming soon.</p>'; return; }
+      $('#wpBar').hidden = false;
+      drawTabs(); pick(tabs[0]);
+    }
+    if (!api) start(null);
+    else fetch(api + '/pics/list').then(function (r) { return r.ok ? r.json() : null; }).then(start, function () { start(null); });
+  })();
+
+  /* after the ceremony the countdown counts up: how long we've been married */
+  (function married() {
+    var root = $('#cd'), label = $('#cdLabel');
+    var t = new Date(CFG.weddingDate || '2026-12-12T16:00:00').getTime();
+    if (!root || !label || isNaN(t) || Date.now() < t) return;
+    label.textContent = 'Happily married for';
+    root.innerHTML = ['days', 'hours', 'mins', 'secs'].map(function (k, i) {
+      return '<div class="cd-cell"><span class="cd-num" data-cd="' + k + '">&mdash;</span><span class="cd-label">' + ['Days', 'Hours', 'Minutes', 'Seconds'][i] + '</span></div>';
+    }).join('');
+    var pad = function (n) { return n < 10 ? '0' + n : String(n); }, cells = $$('.cd-num', root);
+    function tick() {
+      var s = Math.floor((Date.now() - t) / 1000);
+      cells[0].textContent = Math.floor(s / 86400);
+      cells[1].textContent = pad(Math.floor(s / 3600) % 24);
+      cells[2].textContent = pad(Math.floor(s / 60) % 60);
+      cells[3].textContent = pad(s % 60);
+    }
+    tick(); setInterval(tick, 1000);
   })();
 
 })();
